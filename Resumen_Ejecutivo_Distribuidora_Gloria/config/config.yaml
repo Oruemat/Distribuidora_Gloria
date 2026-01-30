@@ -1,0 +1,42 @@
+# Configuración Resumen Ejecutivo Distribuidora Gloria
+
+database:
+  server: "DESKTOP-KMJE603\\sqlexpress"
+  database: "Gloria"
+  table: "[Gloria].[dbo].[Historico_Formateado]"
+  timeout: 30
+
+processing:
+  remove_duplicates: true
+  handle_nulls: true
+  critical_columns:
+    - C_Cadenas
+    - Periodo
+    - Facturacion_Bruta
+
+output:
+  format: "csv"
+  encoding: "utf-8-sig"
+  directory: "data/powerbi"
+  keep_history: true
+  retention_days: 90
+
+powerbi:
+  datasets:
+    - name: "evolutivo_cadena"
+      description: "Evolutivo ventas por Cadena"
+    - name: "evolutivo_cepas"
+      description: "Evolutivo ventas por Cepas"
+    - name: "evolutivo_marca"
+      description: "Evolutivo ventas por Marca"
+
+logging:
+  level: "INFO"
+  retention_days: 30
+  max_file_size: "500 MB"
+
+scheduler:
+  frequency: "weekly"
+  day: "monday"
+  time: "08:00"
+  timezone: "America/Asuncion"
